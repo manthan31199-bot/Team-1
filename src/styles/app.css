@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* ============================================
+   PetPal Design System
+   ============================================ */
+
+@theme {
+  /* Primary palette */
+  --color-primary-50: #edf4ef;
+  --color-primary-100: #d4e5d8;
+  --color-primary-200: #b2cfb9;
+  --color-primary-300: #88b694;
+  --color-primary-400: #629a72;
+  --color-primary-500: #4a7c59;
+  --color-primary-600: #3a6347;
+  --color-primary-700: #2f4f39;
+  --color-primary-800: #26402e;
+  --color-primary-900: #1e3525;
+
+  /* Accent palette */
+  --color-accent-50: #fff8f1;
+  --color-accent-100: #ffedd9;
+  --color-accent-200: #ffd9b3;
+  --color-accent-300: #fdc28a;
+  --color-accent-400: #f4a261;
+  --color-accent-500: #e88c4a;
+  --color-accent-600: #d47538;
+  --color-accent-700: #b05e2d;
+  --color-accent-800: #8e4c25;
+  --color-accent-900: #73401f;
+
+  /* Semantic colors */
+  --color-danger: #e74c3c;
+  --color-danger-light: #fdecea;
+  --color-warning: #f39c12;
+  --color-warning-light: #fef9e7;
+  --color-success: #27ae60;
+  --color-success-light: #eafaf1;
+
+  /* Text */
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+
+  /* Backgrounds */
+  --color-bg-app: #f5f6f8;
+  --color-bg-card: #ffffff;
+  --color-bg-header: #4a7c59;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-bg-app text-text-primary antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    line-height: 1.25;
+  }
+}
+
+/* ============================================
+   Component utility classes
+   ============================================ */
+
+@utility card {
+  @apply bg-bg-card rounded-xl shadow-sm border border-gray-100 p-4;
+}
+
+@utility card-sm {
+  @apply bg-bg-card rounded-lg shadow-sm border border-gray-100 p-3;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
